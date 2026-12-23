@@ -1,6 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Poppins:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-body{
-    font-family: "Poppins", sans-serif;
+@theme {
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-bg: #1a1d21;
+  --color-panel: #22262b;
+  --color-line: #353b42;
+  --color-ink: #dde0e3;
+  --color-muted: #a0a7ae;
+  --color-accent: #97b0b8;
 }
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+h1, h2 { font-family: "Manrope", system-ui, sans-serif; }
+body { @apply bg-bg text-ink font-sans antialiased; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@layer components {
+  .wrap { @apply mx-auto max-w-5xl px-6; }
+  .card { @apply rounded-2xl border border-line bg-bg/50 p-5; }
+  .panel { @apply rounded-2xl border border-line bg-panel p-6 md:p-10; }
+  .btn { @apply inline-block rounded-full border border-line px-6 py-3 font-semibold hover:border-accent; }
+  .btn-main { @apply border-accent bg-accent text-bg; }
+  .field { @apply mt-2 w-full rounded-xl border border-line bg-bg px-4 py-3; }
+  .title { @apply text-4xl font-extrabold tracking-tight md:text-5xl; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+

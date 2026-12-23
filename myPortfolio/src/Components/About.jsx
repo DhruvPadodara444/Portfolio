@@ -1,163 +1,39 @@
-import React from "react";
+import { FaReact, FaNodeJs, FaDatabase, FaHtml5, FaCss3Alt, FaJs, FaGitAlt, FaGithub, FaPython, FaDesktop, FaServer } from "react-icons/fa6";
+import { SiExpress, SiMongodb } from "react-icons/si";
 
-function About() {
+const work = [
+  [FaDesktop, "Frontend", "Responsive interfaces built with React."],
+  [FaServer, "Backend", "REST APIs with Node.js and Express."],
+  [FaDatabase, "Databases", "Data storage with MongoDB."],
+];
+const tools = [[FaHtml5, "HTML"], [FaCss3Alt, "CSS"], [FaJs, "JavaScript"], [FaReact, "React"], [FaNodeJs, "Node.js"],
+  [SiExpress, "Express"], [SiMongodb, "MongoDB"], [FaGitAlt, "Git"], [FaPython, "Python"], [FaGithub, "GitHub"]];
+
+export default function About() {
   return (
-    <div
-      name="About"
-      className="w-full bg-linear-to-br from-indigo-50 via-white to-purple-50 py-28"
-    >
-      <div className="w-full px-10 md:px-24 lg:px-32 space-y-24">
-
-        {/* SECTION TITLE */}
-        <div className="space-y-4">
-          <h1 className="text-5xl font-bold">
-            About <span className="text-indigo-600">Me</span>
-          </h1>
-          <div className="w-24 h-1 bg-indigo-600 rounded-full"></div>
-          <p className="text-gray-600 max-w-3xl text-lg">
-            Passionate Full-Stack Developer focused on building scalable,
-            performant, and user-friendly web applications using modern
-            technologies.
-          </p>
-        </div>
-
-        {/* ABOUT DESCRIPTION CARD */}
-        <div className="bg-white/80 backdrop-blur-md shadow-xl rounded-2xl p-10 md:p-14">
-          <p className="text-gray-700 text-lg leading-relaxed max-w-4xl">
-            Hello, I'm Dhruvkumar Padodara, a final-year B.Tech Computer
-            Engineering student specializing in the MERN stack
-            (MongoDB, Express.js, React.js, Node.js).
-            I have hands-on experience building scalable and responsive
-            web applications with clean architecture and RESTful APIs.
-          </p>
-        </div>
-
-        {/* EDUCATION */}
-        <div className="space-y-10">
-          <h2 className="text-3xl font-semibold text-indigo-600">
-            Education
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-12">
-
-            <div className="bg-white/80 backdrop-blur-md p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300">
-              <h3 className="font-bold text-xl">
-                B.Tech in Computer Engineering
-              </h3>
-              <p className="text-gray-600 mt-2">
-                Uka Tarsadia University
-              </p>
-              <p className="text-sm text-gray-500">
-                2023 – Present
-              </p>
-            </div>
-
-            <div className="bg-white/80 backdrop-blur-md p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300">
-              <h3 className="font-bold text-xl">
-                Diploma in Computer Engineering
-              </h3>
-              <p className="text-gray-600 mt-2">
-                Jayvantrai Harrai Desai Polytechnic
-              </p>
-              <p className="text-sm text-gray-500">
-                2020 – 2023
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-        {/* SKILLS */}
-        <div className="space-y-10">
-          <h2 className="text-3xl font-semibold text-indigo-600">
-            Skills & Expertise
-          </h2>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              "HTML",
-              "CSS",
-              "JavaScript",
-              "React.js",
-              "Node.js",
-              "Express.js",
-              "MongoDB",
-              "REST APIs",
-              "Git & GitHub",
-              "Postman",
-              "Figma",
-            ].map((skill, index) => (
-              <div
-                key={index}
-                className="bg-white/80 backdrop-blur-md p-6 rounded-xl shadow-md font-medium hover:shadow-xl hover:-translate-y-1 transition duration-300"
-              >
-                {skill}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* PROJECTS */}
-        <div className="space-y-10">
-          <h2 className="text-3xl font-semibold text-indigo-600">
-            Key Projects
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-12">
-
-            <div className="bg-white/80 backdrop-blur-md p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300">
-              <h3 className="font-semibold text-lg">
-                Movie & TV Show Explorer
-              </h3>
-              <p className="text-gray-600 mt-3 text-sm leading-relaxed">
-                TMDB API integration displaying real-time movie data
-                including cast, ratings, and trailers.
-              </p>
-            </div>
-
-            <div className="bg-white/80 backdrop-blur-md p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300">
-              <h3 className="font-semibold text-lg">
-                Bus Ticket Booking System
-              </h3>
-              <p className="text-gray-600 mt-3 text-sm leading-relaxed">
-                Full-stack MERN application with seat availability,
-                route search, and admin dashboard features.
-              </p>
-            </div>
-
-            <div className="bg-white/80 backdrop-blur-md p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300">
-              <h3 className="font-semibold text-lg">
-                Book Recommendation System
-              </h3>
-              <p className="text-gray-600 mt-3 text-sm leading-relaxed">
-                ML-based recommendation system integrated with
-                Flask APIs and React frontend.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-        {/* MISSION */}
-        <div className="space-y-10">
-          <h2 className="text-3xl font-semibold text-indigo-600">
-            Mission
-          </h2>
-
-          <div className="bg-white/80 backdrop-blur-md p-10 rounded-xl shadow-md hover:shadow-xl transition duration-300">
-            <p className="text-gray-700 text-lg leading-relaxed max-w-4xl">
-              To begin my career as a Full-Stack Developer where I can apply
-              my technical knowledge to impactful real-world projects,
-              contribute to scalable solutions, and continuously grow in
-              modern web technologies.
-            </p>
-          </div>
-        </div>
-
-
+    <section>
+      <h2 className="title">About me</h2>
+      <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-muted">
+        <p>Hello! I'm Dhruv, a passionate and aspiring Full Stack Developer with a strong interest in building modern, responsive, and user-friendly web applications. I have completed my B.Tech in Computer Engineering and a 6-month MERN Stack internship, where I developed my understanding of web development and practical programming concepts.</p>
+        <p>I work with technologies like HTML, CSS, JavaScript, React.js, Node.js, Express.js, and MongoDB to build full-stack web applications. I have also worked on projects like a Movie Ticket Booking System, where I explored features such as user authentication, movie management, seat selection, online payments, and admin functionality.</p>
+        <p>Currently, I'm focused on strengthening my development skills, building real-world projects, and improving my problem-solving abilities. I'm eager to learn new technologies, gain practical industry experience, and contribute to a team where I can grow as a developer while building useful applications.</p>
       </div>
-    </div>
+      <h3 className="mt-12 text-xl font-semibold">What I do</h3>
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
+        {work.map(([Icon, name, text]) => (
+          <div key={name} className="card">
+            <Icon className="text-3xl text-accent" />
+            <h4 className="mt-4 font-semibold">{name}</h4>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+          </div>
+        ))}
+      </div>
+      <h3 className="mt-10 text-xl font-semibold">Tools I use</h3>
+      <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
+        {tools.map(([Icon, name]) => (
+          <li key={name} className="card flex flex-col items-center gap-2 text-sm"><Icon className="text-3xl" />{name}</li>
+        ))}
+      </ul>
+    </section>
   );
 }
-
-export default About;
