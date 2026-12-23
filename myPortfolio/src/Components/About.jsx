@@ -2,38 +2,31 @@ import { FaReact, FaNodeJs, FaDatabase, FaHtml5, FaCss3Alt, FaJs, FaGitAlt, FaGi
 import { SiExpress, SiMongodb } from "react-icons/si";
 
 const work = [
-  [FaDesktop, "Frontend", "Responsive interfaces built with React."],
-  [FaServer, "Backend", "REST APIs with Node.js and Express."],
-  [FaDatabase, "Databases", "Data storage with MongoDB."],
+  [FaDesktop, "Frontend development", "Responsive, accessible interfaces using React.js, JavaScript, HTML, and CSS."],
+  [FaServer, "Backend development", "REST API development and server-side application logic with Node.js and Express."],
+  [FaDatabase, "Database integration", "Working with MongoDB to model, store, and retrieve application data."],
 ];
-const tools = [[FaHtml5, "HTML"], [FaCss3Alt, "CSS"], [FaJs, "JavaScript"], [FaReact, "React"], [FaNodeJs, "Node.js"],
-  [SiExpress, "Express"], [SiMongodb, "MongoDB"], [FaGitAlt, "Git"], [FaPython, "Python"], [FaGithub, "GitHub"]];
+const tools = [[FaHtml5, "HTML5"], [FaCss3Alt, "CSS3"], [FaJs, "JavaScript"], [FaReact, "React.js"], [FaNodeJs, "Node.js"], [SiExpress, "Express.js"], [SiMongodb, "MongoDB"], [FaGitAlt, "Git"], [FaGithub, "GitHub"], [FaPython, "Python"]];
 
 export default function About() {
   return (
     <section>
-      <h2 className="title">About me</h2>
-      <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-muted">
-        <p>Hello! I'm Dhruv, a passionate and aspiring Full Stack Developer with a strong interest in building modern, responsive, and user-friendly web applications. I have completed my B.Tech in Computer Engineering and a 6-month MERN Stack internship, where I developed my understanding of web development and practical programming concepts.</p>
-        <p>I work with technologies like HTML, CSS, JavaScript, React.js, Node.js, Express.js, and MongoDB to build full-stack web applications. I have also worked on projects like a Movie Ticket Booking System, where I explored features such as user authentication, movie management, seat selection, online payments, and admin functionality.</p>
-        <p>Currently, I'm focused on strengthening my development skills, building real-world projects, and improving my problem-solving abilities. I'm eager to learn new technologies, gain practical industry experience, and contribute to a team where I can grow as a developer while building useful applications.</p>
+      <p className="section-kicker">A LITTLE ABOUT ME</p>
+      <h2 className="title">About me<span className="title-period">.</span></h2>
+      <div className="about-copy">
+        <p>I'm Dhruv, a Computer Engineering graduate and aspiring Full Stack Developer interested in building modern, responsive, and user-friendly web applications. I have completed a 6-month MERN Stack internship, where I strengthened my understanding of frontend and backend development.</p>
+        <p>I work with JavaScript, React.js, Node.js, Express.js, and MongoDB. My projects include a Movie Ticket Booking System with user authentication, movie management, seat selection, payment verification, and separate user and admin interfaces.</p>
+        <p>I'm currently focused on improving my JavaScript and React fundamentals, developing reliable backend features, and preparing to contribute as a junior React.js or MERN Stack Developer.</p>
       </div>
-      <h3 className="mt-12 text-xl font-semibold">What I do</h3>
+      <h3 className="subheading">What I work on</h3>
       <div className="mt-4 grid gap-4 md:grid-cols-3">
-        {work.map(([Icon, name, text]) => (
-          <div key={name} className="card">
-            <Icon className="text-3xl text-accent" />
-            <h4 className="mt-4 font-semibold">{name}</h4>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
-          </div>
-        ))}
+        {work.map(([Icon, name, text]) => <div key={name} className="card service-card"><span className="service-icon"><Icon /></span><h4>{name}</h4><p>{text}</p></div>)}
       </div>
-      <h3 className="mt-10 text-xl font-semibold">Tools I use</h3>
-      <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
-        {tools.map(([Icon, name]) => (
-          <li key={name} className="card flex flex-col items-center gap-2 text-sm"><Icon className="text-3xl" />{name}</li>
-        ))}
+      <h3 className="subheading">Technologies</h3>
+      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {tools.map(([Icon, name]) => <li key={name} className="tech-card"><Icon /><span>{name}</span></li>)}
       </ul>
+      <style>{`.section-kicker{margin-bottom:10px;color:#54e0c1;font-size:10px;font-weight:700;letter-spacing:.17em}.title-period{color:#54e0c1}.about-copy{max-width:760px;margin-top:24px;color:#9aabb7;font-size:15px;line-height:1.9}.about-copy p+p{margin-top:14px}.subheading{margin-top:38px;font:600 20px 'Space Grotesk'}.service-card{padding:20px}.service-icon{display:grid;width:42px;height:42px;place-items:center;border:1px solid #315064;border-radius:12px;color:#54e0c1;font-size:20px}.service-card h4{margin-top:17px;font-weight:700}.service-card p{margin-top:8px;color:#91a4b1;font-size:12px;line-height:1.7}.tech-card{display:flex;min-height:78px;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid #233746;border-radius:14px;background:rgba(16,31,43,.65);color:#9aabb7;font-size:11px}.tech-card svg{font-size:22px;color:#54e0c1}.tech-card:hover{border-color:#54e0c1;color:#edf5f8}`}</style>
     </section>
   );
 }

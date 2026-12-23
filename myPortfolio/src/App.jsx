@@ -1,6 +1,13 @@
 import { useEffect } from "react";
+// import { HashRouter, Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
+// import { Toaster } from "react-hot-toast";
+// import { ArrowUpRight, Github, Linkedin, Sparkles } from "lucide-react";
+
+
 import { HashRouter, Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import About from "./Components/About";
 import Resume from "./Components/Resume";
 import Projects from "./Components/Projects";
@@ -10,17 +17,24 @@ import Sidebar from "./Components/Sidebar";
 
 function Home() {
   return (
-    <section className="py-6 md:py-14">
-      <h2 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
-        I build <span className="text-accent">full-stack web apps</span> with the MERN stack.
-      </h2>
-      <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-        I’m looking for an entry-level role building reliable, responsive web applications.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link className="btn btn-main" to="/projects">View my projects</Link>
-        <Link className="btn" to="/about">About me</Link>
+    <section className="home-page">
+      <div className="eyebrow"><span className="status-dot" /> OPEN TO ENTRY-LEVEL OPPORTUNITIES</div>
+      <p className="home-kicker">Hello, I'm {profile.name.split(" ")[0]} <span aria-hidden="true">✦</span></p>
+      <h2 className="home-title">I build thoughtful<br /><span>web experiences.</span></h2>
+      <p className="home-copy">A React.js and MERN Stack Developer focused on creating responsive interfaces, useful features, and full-stack applications that solve practical problems.</p>
+      <div className="home-actions">
+        <Link className="btn btn-main" to="/projects">Explore projects <ArrowUpRight size={17} /></Link>
+        <Link className="btn btn-quiet" to="/contact">Let's connect</Link>
       </div>
+      <div className="home-bottom">
+        <div className="home-stat"><strong>6 months</strong><span>MERN Stack internship</span></div>
+        <div className="home-stat"><strong>Full stack</strong><span>React · Node · MongoDB</span></div>
+        <div className="home-socials">
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+        </div>
+      </div>
+      <div className="home-note"><Sparkles size={16} /> Currently strengthening my JavaScript, React, and backend development skills.</div>
     </section>
   );
 }
@@ -37,23 +51,26 @@ export default function App() {
   return (
     <HashRouter>
       <ScrollTop />
-      <header className="sticky top-0 z-10 border-b border-line bg-bg">
-        <nav className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-8 gap-y-2 px-4 py-4">
-          {pages.map(([to, label]) => (
-            <NavLink key={to} to={to} end className={({ isActive }) => (isActive ? "font-semibold text-accent" : "text-muted hover:text-ink")}>{label}</NavLink>
-          ))}
-        </nav>
-      </header>
-      <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-8 lg:grid-cols-[18rem_1fr]">
-        <Sidebar />
-        <main className="min-w-0 lg:py-4">
-          <Routes>
-            {pages.map(([to, , Page]) => <Route key={to} path={to} element={<Page />} />)}
-            <Route path="*" element={<Home />} />
-          </Routes>
-        </main>
+      <div className="site-shell">
+        <header className="site-header">
+          <Link to="/" className="brand-mark" aria-label="Go to home"><span>D</span><i>.</i></Link>
+          <nav className="site-nav" aria-label="Main navigation">
+            {pages.map(([to, label]) => <NavLink key={to} to={to} end className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>{label}</NavLink>)}
+          </nav>
+          <Link to="/contact" className="header-cta">Contact <ArrowUpRight size={15} /></Link>
+        </header>
+        <div className="page-layout">
+          <Sidebar />
+          <main className="main-panel">
+            <Routes>
+              {pages.map(([to, , Page]) => <Route key={to} path={to} element={<Page />} />)}
+              <Route path="*" element={<Home />} />
+            </Routes>
+            <footer className="site-footer">© {new Date().getFullYear()} {profile.name}. Built with React.</footer>
+          </main>
+        </div>
       </div>
-      <Toaster />
+      <Toaster position="top-right" toastOptions={{ style: { background: "#14212c", color: "#edf6fb", border: "1px solid #263d4b" } }} />
     </HashRouter>
   );
 }

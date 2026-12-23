@@ -1,69 +1,29 @@
-# 🌐 Dhruvkumar Padodara – Portfolio Website
+# Dhruv Padodara — Developer Portfolio
 
-A modern and responsive personal portfolio website built using React.js and Tailwind CSS to showcase my projects, skills, and experience as a Full-Stack Developer.
+A responsive React portfolio showcasing my background, technical skills, and development projects.
 
----
+## Built with
+- React and Vite
+- Tailwind CSS 4 and custom CSS
+- React Router
+- React Hook Form, Axios, and React Hot Toast
+- React Icons and Lucide icons
 
+## Run locally
 
-
-## 📌 About The Project
-
-This portfolio website highlights:
-
-- My technical skills
-- Featured projects
-- Education background
-- Contact form integration
-- Modern UI/UX design
-
-The design focuses on clean layout, responsive structure, and professional presentation.
-
----
-
-## 🛠️ Tech Stack
-
-- React.js
-- Tailwind CSS
-- JavaScript (ES6+)
-- React Scroll
-- React Icons
-- React Hook Form
-- Axios
-- Getform.io (for contact form backend)
-
----
-
-## ✨ Features
-
-- Fully responsive design (Mobile, Tablet, Desktop)
-- Smooth scrolling navigation
-- Animated navbar on scroll
-- Glassmorphism UI elements
-- Hover effects and transitions
-- Contact form with API integration
-- Modern gradient design theme
-
----
-
-## 📂 Installation & Setup
-
-1. Clone the repository
-
-```bash
-git clone https://github.com/DhruvPadodara444/Portfolio.git
-```
-
-2. Navigate to the project directory
-```bash
-cd Portfolio
-```
-
-3. Install dependencies
 ```bash
 npm install
+npm run dev
 ```
 
-4. Start the development server
+Create a production build with:
+
 ```bash
-npm run dhruv
+npm run build
 ```
+
+## Personal details
+Update `src/data.js` to edit profile links, contact details, projects, skills, and education. Replace `public/Dhruv_Resume.pdf` when updating the resume. Add a profile photo under `public/` and set the `photo` field in `src/data.js` to its public path.
+
+## Contact form
+The contact form currently posts to the Getform endpoint configured in `src/Components/Contact.jsx`. Replace it with your own endpoint before publishing if that endpoint is not yours.
